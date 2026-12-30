@@ -111,8 +111,12 @@ class ParseError(Node):
             write(self.kind)
         elif self.kind in ('eof-in-string', 'eof-in-url'):
             pass
-        else:  # pragma: no cover
-            raise TypeError('Can not serialize %r' % self)
+        else:
+            # Other kinds (e.g. 'invalid', 'empty', 'extra-input')
+            # produced by the higher-level parsers have no faithful
+            # CSS representation; drop them so that
+            # serialize(parse(...)) does not raise.
+            pass
 
 
 class Comment(Node):

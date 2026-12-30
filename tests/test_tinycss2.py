@@ -725,3 +725,13 @@ def test_escape_in_function_name():
     function, = parse_component_value_list('\\dddf()')
     assert function.type == 'function'
     assert function.name == '\udddf'
+
+
+def test_serialize_parse_errors():
+    # ParseError nodes from the higher-level parsers must not make
+    # serialize() raise; kinds without a CSS representation are dropped.
+    assert serialize(parse_declaration_list('a{b} b: 1px')) == ''
+    assert serialize(parse_declaration_list('b|)')) == ''
+    assert serialize(parse_rule_list('a{b}]')) == 'a{b}'
+    assert serialize(parse_stylesheet(']]')) == ''
+    assert serialize([parse_one_component_value('')]) == ''
